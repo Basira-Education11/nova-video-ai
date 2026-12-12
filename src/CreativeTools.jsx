@@ -3,13 +3,13 @@ import "./CreativeTools.css";
 
 const backgrounds = ["#101b35","#243b63","#5a356e","#183e3a","#8b5b35","#f1e7d5","#e7edf7","#ffffff"];
 
-export function ImageStudio({rtl=false}){
+export function ImageStudio({rtl=false,initialDraft=null}){
   const canvasRef=useRef(null);
   const [image,setImage]=useState(null);
-  const [title,setTitle]=useState(rtl?"اكتب عنوان التصميم هنا":"Your design title");
-  const [subtitle,setSubtitle]=useState(rtl?"أضيفي وصفًا قصيرًا":"Add a short description");
-  const [bg,setBg]=useState("#101b35");
-  const [textColor,setTextColor]=useState("#ffffff");
+  const [title,setTitle]=useState(initialDraft?.title||(rtl?"اكتب عنوان التصميم هنا":"Your design title"));
+  const [subtitle,setSubtitle]=useState(initialDraft?.subtitle||(rtl?"أضيفي وصفًا قصيرًا":"Add a short description"));
+  const [bg,setBg]=useState(initialDraft?.bg||"#101b35");
+  const [textColor,setTextColor]=useState(initialDraft?.textColor||"#ffffff");
   const [fileName,setFileName]=useState("");
   useEffect(()=>{
     const canvas=canvasRef.current;if(!canvas)return;
