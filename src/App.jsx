@@ -45,6 +45,21 @@ const styles = ["cinematic","realistic","fantasy","anime","cartoon"];
 const icons = {cinema:"🎬",documentary:"🌍",educational:"🎓",advertisement:"📢",animation:"🎨",social:"📱",cinematic:"🎥",realistic:"📸",fantasy:"✨",anime:"🌸",cartoon:"🖍️"};
 const initialProjects = [];
 
+function readProjects() {
+  try {
+    const saved = window.localStorage.getItem("nova-projects");
+    const parsed = saved ? JSON.parse(saved) : initialProjects;
+    return Array.isArray(parsed) ? parsed : initialProjects;
+  } catch {
+    return initialProjects;
+  }
+}
+
+function writeProjects(projects) {
+  try { window.localStorage.setItem("nova-projects", JSON.stringify(projects)); }
+  catch (error) { console.warn("NOVA could not save projects on this device.", error); }
+}
+
 function makeScenes(prompt, rtl) {
   const lines = prompt.split(/[.!؟?\n]+/).map(s=>s.trim()).filter(Boolean);
   const descriptions = lines.length > 1 ? lines : rtl
@@ -59,13 +74,11 @@ function makeScenes(prompt, rtl) {
 export default function App(){
   const [lang,setLang]=useState("ar");
   const [page,setPage]=useState("home");
-  const [projects,setProjects]=useState(()=>{
-    try{return JSON.parse(localStorage.getItem("nova-projects"))||initialProjects}catch{return initialProjects}
-  });
+  const [projects,setProjects]=useState(readProjects);
   const [form,setForm]=useState({title:"",prompt:"",category:"cinema",style:"cinematic",videoLanguage:"ar",duration:"30"});
   const [draft,setDraft]=useState(null);
   const t=copy[lang],rtl=lang==="ar";
-  useEffect(()=>{localStorage.setItem("nova-projects",JSON.stringify(projects))},[projects]);
+  useEffect(()=>{writeProjects(projects)},[projects]);
   useEffect(()=>{document.documentElement.lang=lang;document.documentElement.dir=rtl?"rtl":"ltr"},[lang,rtl]);
   const set=(key,value)=>setForm(old=>({...old,[key]:value}));
   const categoryLabel=id=>t[id]||id;
