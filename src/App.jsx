@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import "./App.css";
 import { ImageStudio, PdfStudio } from "./CreativeTools.jsx";
+import { AssistantStudio } from "./AssistantStudio.jsx";
 
 const copy = {
   en: {
@@ -78,6 +79,7 @@ export default function App(){
   const [projects,setProjects]=useState(readProjects);
   const [form,setForm]=useState({title:"",prompt:"",category:"cinema",style:"cinematic",videoLanguage:"ar",duration:"30"});
   const [draft,setDraft]=useState(null);
+  const [designSeed,setDesignSeed]=useState(null);
   const t=copy[lang],rtl=lang==="ar";
   useEffect(()=>{writeProjects(projects)},[projects]);
   useEffect(()=>{document.documentElement.lang=lang;document.documentElement.dir=rtl?"rtl":"ltr"},[lang,rtl]);
@@ -105,7 +107,7 @@ export default function App(){
     <aside className="sidebar">
       <div className="brand"><div className="brand-mark">✦</div><div><b>NOVA</b><small>VIDEO AI</small></div></div>
       <div className="nav-caption">WORKSPACE</div>
-      {[["home","⌂",t.home],["studio","✧",t.studio],["images","▧",rtl?"استوديو الصور":"Image Studio"],["pdf","▤",rtl?"ملفات PDF":"PDF Studio"],["projects","▤",t.projects],["plans","◇",t.plans],["settings","⚙",t.settings]].map(([id,ico,label])=>
+      {[["home","⌂",t.home],["assistant","✦",rtl?"المساعد الذكي":"AI Assistant"],["studio","✧",t.studio],["images","▧",rtl?"استوديو الصور":"Image Studio"],["pdf","▤",rtl?"ملفات PDF":"PDF Studio"],["projects","▤",t.projects],["plans","◇",t.plans],["settings","⚙",t.settings]].map(([id,ico,label])=>
         <button key={id} className={page===id?"nav active":"nav"} onClick={()=>setPage(id)}><span>{ico}</span>{label}</button>)}
       <div className="sidebar-bottom"><div className="free-box"><b>✦ {t.free}</b><p>{t.demo}</p><div className="meter"><i/></div></div><small className="copyright">NOVA VIDEO AI · 2026</small></div>
     </aside>
@@ -135,7 +137,9 @@ export default function App(){
         </div><aside className="preview"><div className="preview-symbol">✦</div><h3>NOVA STORY ENGINE</h3><p>{rtl?"ابدأ بكتابة فكرتك وسنرتبها في مشاهد واضحة.":"Describe your idea and organize it into clear scenes."}</p><div>✓ {rtl?"تقسيم المشاهد":"Scene planning"}</div><div>✓ {rtl?"تنظيم القصة":"Story structure"}</div><div>✓ {rtl?"اختيار الأسلوب":"Visual style"}</div></aside></div>
       </section>}
 
-      {page==="images"&&<section className="content"><div className="page-heading"><span className="eyebrow">NOVA CREATIVE LAB</span><h1>{rtl?"استوديو الصور والتصميم":"Image & Design Studio"}</h1><p>{rtl?"ارفعي صورة، أضيفي عنوانًا وخلفية، ثم احفظي التصميم على جهازك.":"Upload an image, add a title and background, then export your design."}</p></div><ImageStudio rtl={rtl}/></section>}
+      {page==="assistant"&&<section className="content"><div className="page-heading"><span className="eyebrow">NOVA AI COMMAND CENTER</span><h1>{rtl?"مساعد NOVA الذكي":"NOVA AI Assistant"}</h1><p>{rtl?"اكتبي ما تريدين تنفيذه، وسيحوّل المساعد طلبك إلى مشروع قابل للتعديل.":"Describe what you want to create and NOVA will turn it into an editable project."}</p></div><AssistantStudio rtl={rtl} onDesign={seed=>{setDesignSeed(seed);setPage("images")}} onPdf={seed=>{setPage("pdf")}}/></section>}
+
+      {page==="images"&&<section className="content"><div className="page-heading"><span className="eyebrow">NOVA CREATIVE LAB</span><h1>{rtl?"استوديو الصور والتصميم":"Image & Design Studio"}</h1><p>{rtl?"ارفعي صورة، أضيفي عنوانًا وخلفية، ثم احفظي التصميم على جهازك.":"Upload an image, add a title and background, then export your design."}</p></div><ImageStudio rtl={rtl} initialDraft={designSeed}/></section>}
       {page==="pdf"&&<section className="content"><div className="page-heading"><span className="eyebrow">NOVA DOCUMENT LAB</span><h1>{rtl?"استوديو المستندات PDF":"PDF & Documents Studio"}</h1><p>{rtl?"أنشئي مستندًا منسقًا واطبعيه أو احفظيه بصيغة PDF من جهازك.":"Create a formatted document and save it as a PDF using your device."}</p></div><PdfStudio rtl={rtl}/></section>}
 
       {page==="storyboard"&&draft&&<section className="content"><button className="link-btn" onClick={()=>setPage("studio")}>← {t.back}</button><div className="page-heading"><span className="eyebrow">NOVA STORY ENGINE · {totalScenes} SCENES</span><h1>{t.storyboard}</h1><p>{draft.title}</p></div>
