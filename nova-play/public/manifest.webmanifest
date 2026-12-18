@@ -1,0 +1,19 @@
+{
+  "name": "NOVA PLAY",
+  "short_name": "NOVA PLAY",
+  "description": "Watch. Learn. Discover.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080b14",
+  "theme_color": "#080b14",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/nova-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
