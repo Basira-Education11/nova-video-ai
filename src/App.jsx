@@ -2,13 +2,14 @@ import React, { useEffect, useMemo, useState } from "react";
 import "./App.css";
 import { ImageStudio, PdfStudio } from "./CreativeTools.jsx";
 import { AssistantStudio } from "./AssistantStudio.jsx";
+import { EngineSelector } from "./EngineSelector.jsx";
 
 const copy = {
   en: {
     home:"Home", studio:"AI Studio", projects:"My Projects", plans:"Plans", settings:"Settings",
     welcome:"Your imagination has no limits.", subtitle:"Turn your ideas into extraordinary visual stories.",
     create:"Create a video", choose:"What would you like to create?", recent:"Recent projects", all:"View all",
-    title:"Project title", prompt:"Describe your video idea", hint:"Describe the story, scenes, characters and atmosphere...",
+    title:"Project title", prompt:"Describe your video idea", engineTitle:"Video engine", engineNote:"Choose a provider. Real generation will activate after a secure API connection.", hint:"Describe the story, scenes, characters and atmosphere...",
     category:"Video category", style:"Visual style", language:"Video language", duration:"Target duration",
     build:"Create storyboard", storyboard:"Your storyboard", save:"Save project", back:"Back to studio",
     free:"Free workspace", demo:"Prototype mode", noProjects:"No projects yet. Create your first story.",
@@ -26,7 +27,7 @@ const copy = {
     home:"الرئيسية", studio:"استوديو AI", projects:"مشاريعي", plans:"الباقات", settings:"الإعدادات",
     welcome:"خيالك ليس له حدود.", subtitle:"حوّل أفكارك إلى قصص مرئية استثنائية.",
     create:"اصنع فيديو", choose:"ماذا تريد أن تصنع؟", recent:"أحدث المشاريع", all:"عرض الكل",
-    title:"اسم المشروع", prompt:"صف فكرة الفيديو", hint:"اكتب القصة والمشاهد والشخصيات والأجواء التي تتخيلها...",
+    title:"اسم المشروع", prompt:"صف فكرة الفيديو", engineTitle:"محرك الفيديو", engineNote:"اختاري المحرك المناسب. سيبدأ التوليد الحقيقي بعد ربط API آمن.", hint:"اكتب القصة والمشاهد والشخصيات والأجواء التي تتخيلها...",
     category:"نوع الفيديو", style:"الأسلوب البصري", language:"لغة الفيديو", duration:"المدة المستهدفة",
     build:"إنشاء مخطط المشاهد", storyboard:"مخطط الفيديو", save:"حفظ المشروع", back:"العودة للاستوديو",
     free:"مساحة مجانية", demo:"نسخة تجريبية", noProjects:"لا توجد مشاريع بعد. ابدأ أول قصة.",
@@ -77,7 +78,7 @@ export default function App(){
   const [lang,setLang]=useState("ar");
   const [page,setPage]=useState("home");
   const [projects,setProjects]=useState(readProjects);
-  const [form,setForm]=useState({title:"",prompt:"",category:"cinema",style:"cinematic",videoLanguage:"ar",duration:"30"});
+  const [form,setForm]=useState({title:"",prompt:"",category:"cinema",style:"cinematic",videoLanguage:"ar",duration:"30",engine:"pixverse"});
   const [draft,setDraft]=useState(null);
   const [designSeed,setDesignSeed]=useState(null);
   const t=copy[lang],rtl=lang==="ar";
@@ -126,7 +127,7 @@ export default function App(){
       </section>}
 
       {page==="studio"&&<section className="content"><div className="page-heading"><span className="eyebrow">NOVA CREATIVE STUDIO</span><h1>{t.create}</h1><p>{t.subtitle}</p></div>
-        <div className="studio-layout"><div className="form-panel">
+        <div className="engine-section"><div className="engine-heading"><label>{t.engineTitle}</label><p>{t.engineNote}</p></div><EngineSelector value={form.engine} onChange={value=>set("engine",value)} rtl={rtl}/></div><div className="studio-layout"><div className="form-panel">
           <label>{t.title}</label><input value={form.title} onChange={e=>set("title",e.target.value)} placeholder={rtl?"مثلاً: رحلة إلى المستقبل":"e.g. A journey into the future"}/>
           <label>{t.prompt}</label><textarea rows="6" value={form.prompt} onChange={e=>set("prompt",e.target.value)} placeholder={t.hint}/>
           <label>{t.category}</label><div className="choice-grid">{categories.map(id=><button key={id} className={form.category===id?"choice selected":"choice"} onClick={()=>set("category",id)}>{icons[id]} {t[id]}</button>)}</div>

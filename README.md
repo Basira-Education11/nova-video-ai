@@ -21,3 +21,11 @@ npm run dev
 ```
 
 Built with React + Vite.
+
+
+## Multi-engine foundation
+The studio now includes a provider selector for PixVerse, Kling, Runway, and Luma.
+The selector is an integration-ready UI only: **no provider API is connected and no real video is generated yet**.
+Provider credentials must be stored as server-side environment variables and requests must pass through a server endpoint. Never expose provider keys in Vite client variables or browser code.
+
+See [docs/VIDEO_ENGINE_INTEGRATION.md](docs/VIDEO_ENGINE_INTEGRATION.md) for the integration plan.
