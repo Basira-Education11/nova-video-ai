@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import "./App.css";
 import { ImageStudio, PdfStudio } from "./CreativeTools.jsx";
 import { AssistantStudio } from "./AssistantStudio.jsx";
+import VideoMerger from "./VideoMerger.jsx";
 
 const copy = {
   en: {
@@ -107,7 +108,7 @@ export default function App(){
     <aside className="sidebar">
       <div className="brand"><div className="brand-mark">✦</div><div><b>NOVA</b><small>VIDEO AI</small></div></div>
       <div className="nav-caption">WORKSPACE</div>
-      {[["home","⌂",t.home],["assistant","✦",rtl?"المساعد الذكي":"AI Assistant"],["studio","✧",t.studio],["images","▧",rtl?"استوديو الصور":"Image Studio"],["pdf","▤",rtl?"ملفات PDF":"PDF Studio"],["projects","▤",t.projects],["plans","◇",t.plans],["settings","⚙",t.settings]].map(([id,ico,label])=>
+      {[["home","⌂",t.home],["assistant","✦",rtl?"المساعد الذكي":"AI Assistant"],["studio","✧",t.studio],["merger","🎞",rtl?"محرر الفيديو":"Video Editor"],["images","▧",rtl?"استوديو الصور":"Image Studio"],["pdf","▤",rtl?"ملفات PDF":"PDF Studio"],["projects","▤",t.projects],["plans","◇",t.plans],["settings","⚙",t.settings]].map(([id,ico,label])=>
         <button key={id} className={page===id?"nav active":"nav"} onClick={()=>setPage(id)}><span>{ico}</span>{label}</button>)}
       <div className="sidebar-bottom"><div className="free-box"><b>✦ {t.free}</b><p>{t.demo}</p><div className="meter"><i/></div></div><small className="copyright">NOVA VIDEO AI · 2026</small></div>
     </aside>
@@ -136,6 +137,8 @@ export default function App(){
           <button className="primary full" onClick={build}>✦ {t.build}</button><p className="notice">{t.localNotice}</p>
         </div><aside className="preview"><div className="preview-symbol">✦</div><h3>NOVA STORY ENGINE</h3><p>{rtl?"ابدأ بكتابة فكرتك وسنرتبها في مشاهد واضحة.":"Describe your idea and organize it into clear scenes."}</p><div>✓ {rtl?"تقسيم المشاهد":"Scene planning"}</div><div>✓ {rtl?"تنظيم القصة":"Story structure"}</div><div>✓ {rtl?"اختيار الأسلوب":"Visual style"}</div></aside></div>
       </section>}
+
+      {page==="merger"&&<section className="content"><div className="page-heading"><span className="eyebrow">PIXELORA VIDEO TOOLS</span><h1>{rtl?"محرر ودمج الفيديو":"Video Editor & Merger"}</h1><p>{rtl?"ادمجي مقاطعك ورتبيها وأضيفي موسيقى ثم صدّري MP4 مباشرة من المتصفح.":"Merge, reorder, add background music and export MP4 in your browser."}</p></div><VideoMerger rtl={rtl}/></section>}
 
       {page==="assistant"&&<section className="content"><div className="page-heading"><span className="eyebrow">NOVA AI COMMAND CENTER</span><h1>{rtl?"مساعد NOVA الذكي":"NOVA AI Assistant"}</h1><p>{rtl?"اكتبي ما تريدين تنفيذه، وسيحوّل المساعد طلبك إلى مشروع قابل للتعديل.":"Describe what you want to create and NOVA will turn it into an editable project."}</p></div><AssistantStudio rtl={rtl} onDesign={seed=>{setDesignSeed(seed);setPage("images")}} onPdf={seed=>{setPage("pdf")}}/></section>}
 
